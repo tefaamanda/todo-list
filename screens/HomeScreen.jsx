@@ -11,6 +11,7 @@ import Card from "../components/Card";
 export default function HomeScreen() {
     const [lista, setLista] = useState([])
     const [novaTarefa, setNovaTarefa] = useState("")
+    const [busca, setBusca] = useState("")
 
     function cadastrarTarefa() {
         let aux =  [
@@ -35,6 +36,19 @@ export default function HomeScreen() {
         return ativas.length
     }
 
+    function concluirTarefa(index) {
+        let listaAux = [...lista]
+        listaAux[index].concluido = !listaAux[index].concluido
+        setLista(listaAux)
+    }
+
+
+    function excluirTarefa(index) {
+        let listaAux = [...lista]
+        listaAux.splice(index, 1)
+        setLista(listaAux)
+    }
+
     return (
         <ScrollView>
             <Header />
@@ -44,14 +58,25 @@ export default function HomeScreen() {
                 <BtnCont text={"Tarefas Criadas"} num={numTarefasAtivas()} />
                 <BtnCont text={"Concluídas"} num={numTarefasConcluidas()} isGreen={true}/>
             </View>
-            <Search />
+            <Search texto={busca} setTexto={setBusca} />
 
             {lista.length === 0 && <EmptyList />}
 
-            <EmptyList />
-            <Card texto={"Estudar para a prova"} />
-            <Card texto={"Limpar a casa"} />
-            <Card texto={"Lavar a louça"} concluido={true}/>
+            {lista.sort((a, b) => a.concluido - b.concluido)
+                .map((item, index) => {
+                    if(item.tarefa.toLowerCase().includes(busca.toLowerCase())) {
+                       return (
+                            <Card key={index} texto={item.tarefa} concluido={item.concluido}
+                                  fnConcluir={() => concluirTarefa(index)} fnExcluir={() => excluirTarefa(index)} />
+                        )
+                    }
+                    return null
+                })}
+
+
+            {/*<Card texto={"Estudar para a prova"} />*/}
+            {/*<Card texto={"Limpar a casa"} />*/}
+            {/*<Card texto={"Lavar a louça"} concluido={true}/>*/}
         </ScrollView>
     )
 }
