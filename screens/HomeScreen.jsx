@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useState} from "react";
 import {View, Text, StyleSheet, ScrollView} from "react-native";
 import Header from "../components/Header";
 import FormCadastro from "../components/FormCadastro";
@@ -9,16 +9,45 @@ import EmptyList from "../components/EmptyList";
 import Card from "../components/Card";
 
 export default function HomeScreen() {
+    const [lista, setLista] = useState([])
+    const [novaTarefa, setNovaTarefa] = useState("")
+
+    function cadastrarTarefa() {
+        let aux =  [
+            ...lista,
+            {
+                tarefa: novaTarefa,
+                concluido: false
+            }
+        ]
+        setLista(aux)
+        setNovaTarefa("")
+        console.log(aux)
+    }
+
+    function numTarefasConcluidas() {
+        let concluidas = lista.filter(tarefa => tarefa.concluido)
+        return concluidas.length
+    }
+
+    function numTarefasAtivas() {
+        let ativas = lista.filter(tarefa => !tarefa.concluido)
+        return ativas.length
+    }
+
     return (
         <ScrollView>
             <Header />
-            <FormCadastro />
+            <FormCadastro fnCadastrar={cadastrarTarefa} texto={novaTarefa} setTexto={setNovaTarefa} />
 
             <View style={styles.botoes}>
-                <BtnCont text={"Tarefas Criadas"} num={"12"} />
-                <BtnCont text={"Concluídas"} num={"4"} isGreen={true}/>
+                <BtnCont text={"Tarefas Criadas"} num={numTarefasAtivas()} />
+                <BtnCont text={"Concluídas"} num={numTarefasConcluidas()} isGreen={true}/>
             </View>
             <Search />
+
+            {lista.length === 0 && <EmptyList />}
+
             <EmptyList />
             <Card texto={"Estudar para a prova"} />
             <Card texto={"Limpar a casa"} />
