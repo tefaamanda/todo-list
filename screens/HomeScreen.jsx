@@ -1,15 +1,16 @@
 import React from "react";
-import {View, Text, StyleSheet} from "react-native";
+import {View, Text, StyleSheet, ScrollView} from "react-native";
 import Header from "../components/Header";
 import FormCadastro from "../components/FormCadastro";
 import BtnCont from "../components/BtnCont";
 import colors from "../design/colors";
 import Search from "../components/Search";
 import EmptyList from "../components/EmptyList";
+import Card from "../components/Card";
 
 export default function HomeScreen() {
     return (
-        <View>
+        <ScrollView>
             <Header />
             <FormCadastro />
 
@@ -19,8 +20,10 @@ export default function HomeScreen() {
             </View>
             <Search />
             <EmptyList />
-            <Card />
-        </View>
+            <Card texto={"Estudar para a prova"} />
+            <Card texto={"Limpar a casa"} />
+            <Card texto={"Lavar a louça"} concluido={true}/>
+        </ScrollView>
     )
 }
 
